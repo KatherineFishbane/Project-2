@@ -14,7 +14,8 @@ const PostList = (props) => {
             setPosts(data.posts);
         };
 
-        loadPostsFromServer(); }, []);
+        loadPostsFromServer();
+    }, []);
 
     if (posts.length === 0) {
         return (
@@ -42,6 +43,30 @@ const PostList = (props) => {
     );
 };
 
+
+
+const PremiumForm = ({ hasPremium }) => {
+    const handlePremium = (e) => {
+        helper.hideError();
+
+        const hasPremium = e.target.checked;
+
+        helper.sendPost('/premium', { hasPremium });
+    };
+
+    return (
+        <div className="mainForm">
+            <h2>Premium Membership</h2>
+
+            <input type="checkbox" id="hasPremium" checked={!!hasPremium} onChange={handlePremium}/>
+
+            <label htmlFor="hasPremium"> Become a Premium Member!</label>
+        </div>
+    );
+};
+
+
+
 //change passworod from current password
 const ChangePasswordForm = () => {
     const handleChangePassword = (e) => {
@@ -56,7 +81,7 @@ const ChangePasswordForm = () => {
             helper.handleError('All Fields Required');
             return false;
         }
-        if(oldPassword == newPassword){
+        if (oldPassword == newPassword) {
             helper.handleError('new password cant be old password');
             return false;
         }
@@ -72,22 +97,22 @@ const ChangePasswordForm = () => {
             confirmPassword
         });
 
-        return false;
+
     };
 
     return (
         <form id="changePasswordForm" onSubmit={handleChangePassword} action="/changePassword" method="POST" className="mainForm">
             <h2>Change Password</h2>
             <label htmlFor="oldPassword">Current Password:</label>
-            <input id="oldPassword" type="password" placeholder="Current password"/>
+            <input id="oldPassword" type="password" placeholder="Current password" />
 
             <label htmlFor="newPassword">New Password:</label>
-            <input id="newPassword" type="password" placeholder="New password"/>
+            <input id="newPassword" type="password" placeholder="New password" />
 
             <label htmlFor="confirmPassword">Confirm New Password:</label>
-            <input id="confirmPassword" type="password" placeholder="Confirm new password"/>
+            <input id="confirmPassword" type="password" placeholder="Confirm new password" />
 
-            <input className="formSubmit" type="submit" value="Change Password"/>
+            <input className="formSubmit" type="submit" value="Change Password" />
         </form>
     );
 };
@@ -149,13 +174,13 @@ const SecurityResetForm = () => {
             <p>{securityQuestion || 'give it a moment'}</p>
 
             <label htmlFor="securityAnswer">Security Answer:</label>
-            <input id="securityAnswer" type="text" placeholder="Your answer"/>
+            <input id="securityAnswer" type="text" placeholder="Your answer" />
 
             <label htmlFor="resetNewPassword">New Password:</label>
-            <input id="resetNewPassword" type="password" placeholder="New password"/>
+            <input id="resetNewPassword" type="password" placeholder="New password" />
 
             <label htmlFor="resetConfirmPassword">Confirm New Password:</label>
-            <input id="resetConfirmPassword" type="password" placeholder="Confirm new password"/>
+            <input id="resetConfirmPassword" type="password" placeholder="Confirm new password" />
 
             <input className="formSubmit" type="submit" value="Reset Password" />
         </form>
@@ -164,18 +189,20 @@ const SecurityResetForm = () => {
 
 
 const AccountInfo = () => {
-    const [account, setAccount] = useState(null);
-
+    const loadAccount = () => {
+    
     useEffect(() => {
-        const loadAccountFromServer = async () => {
+        const loadAccount = async () => {
             const response = await fetch('/getAccount');
             const data = await response.json();
             setAccount(data.account);
         };
 
-        loadAccountFromServer();
+        loadAccount();
     }, []);
-
+}
+    loadAccount();
+    const [account, setAccount] = useState(null);
     if (!account) {
         return <h3>Error with Accouint</h3>;
     }
@@ -184,9 +211,13 @@ const AccountInfo = () => {
         <div className='accountInfo'>
             <h2>Display Name: {account.displayName || 'No Display Name'}</h2>
             <h3>Username: {account.username}</h3>
+
+            <PremiumForm hasPremium={account.hasPremium} />
         </div>
     );
 };
+
+
 
 const Account = () => {
     const [selectedForm, setSelectedForm] = useState('change');

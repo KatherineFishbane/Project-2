@@ -13,6 +13,13 @@ const requiresLogout = (req, res, next) => {
     return next();
 }
 
+const requiresPremium = (req, res, next) => {
+    if(!req.session.account.hasPremium) {
+        return res.redirect('/notPremium');
+    }
+    return next();
+}
+
 const requiresSecure = (req, res, next) => {
     if(req.headers['x-forwarded-proto'] !== 'https'){
         return res.redirect(`https://${req.hostname}${req.url}`);
@@ -26,6 +33,7 @@ const bypassSecure = (req, res, next) => {
 
 module.exports.requiresLogin = requiresLogin;
 module.exports.requiresLogout = requiresLogout;
+module.exports.requiresPremium = requiresPremium;
 
 if (process.env.NODE_ENV === 'production') {
     module.exports.requiresSecure = requiresSecure;

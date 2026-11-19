@@ -4,7 +4,8 @@ module.exports = {
     entry: {
         app: './client/maker.jsx',
         login: './client/login.jsx',
-        account: './client/account.jsx'
+        account: './client/account.jsx',
+        notPremium: './client/notPremium.jsx',
     },
     module: {
         rules: [

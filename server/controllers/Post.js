@@ -40,6 +40,7 @@ const accountPage = async (req, res) => {
   return res.render('account');
 };
 
+
 const getPosts = async (req,res) => {
     try{
         const docs = await Post.find().sort({ _id: -1 }).select('songTitle rating genre description').populate('owner', 'displayName').lean().exec();
@@ -68,5 +69,5 @@ module.exports = {
     makePost,
     getPosts,
     getUserPosts,
-    accountPage
+    accountPage,
 };

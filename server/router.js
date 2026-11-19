@@ -15,11 +15,21 @@ const router = (app) => {
     app.get('/account', mid.requiresLogin, controllers.Post.accountPage);
     app.get('/getAccount', mid.requiresLogin, controllers.Account.getAccount);
 
+    //Premium
+    app.get('/premium', mid.requiresLogin, mid.requiresPremium, controllers.Premium.premiumPage);
+    app.get('/notPremium', mid.requiresLogin, controllers.Premium.notPremiumPage);
+    app.post('/premium', mid.requiresLogin, controllers.Premium.setPremium);
+
+    //Password reset
     app.get('/getSecurityQuestion', mid.requiresLogin, controllers.Account.getSecurityQuestion);
     app.post('/changePassword', mid.requiresLogin, controllers.Account.changePassword);
     app.post('/resetPassword', mid.requiresLogin, controllers.Account.resetPassword);
     
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
+
+    app.use(controllers.notFound.notFoundPage);
+
+    
 };
 
 module.exports = router;

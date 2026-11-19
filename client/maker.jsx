@@ -7,7 +7,14 @@ const { createRoot } = require('react-dom/client');
 const genreList = [
     "Pop",
     "Rock",
-    "Folk"
+    "Jazz",
+    "Folk",
+    "Hip-Hop",
+    "Indie",
+    "New Wave",
+    "Metal",
+    "Singer Songwriter",
+    "Experimental",
 ];
 const handlePost = (e, onPostAdded) => {
     e.preventDefault();
