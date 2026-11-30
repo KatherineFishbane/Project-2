@@ -8,6 +8,11 @@ const makePost = async (req, res) => {
     if(req.body.rating < 0 || req.body.rating > 5){
         return res.status(400).json({ error: 'Rating must be 0-5'});
     }
+    if(songTitle.trim().length > 100 || description.trim().length > 2000){
+        return res.status(400).json({
+            error: 'Title or description is too long!'
+        });
+    }
     const postData = {
         songTitle: req.body.songTitle,
         genre: req.body.genre,

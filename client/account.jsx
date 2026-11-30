@@ -188,23 +188,37 @@ const SecurityResetForm = () => {
 };
 
 
+
 const AccountInfo = () => {
-    const loadAccount = () => {
-    
+    const [account, setAccount] = useState(null);
+    const [error, setError] = useState(false);
+
     useEffect(() => {
         const loadAccount = async () => {
-            const response = await fetch('/getAccount');
-            const data = await response.json();
-            setAccount(data.account);
+            try {
+                const response = await fetch('/getAccount');
+                const data = await response.json();
+
+                if (response.ok) {
+                    setAccount(data.account);
+                } else {
+                    setError(true);
+                }
+            } catch (err) {
+                setError(true);
+                helper.handleError('Could not load account');
+            }
         };
 
         loadAccount();
     }, []);
-}
-    loadAccount();
-    const [account, setAccount] = useState(null);
+
+    if (error) {
+        return <h3>Error loading account!</h3>;
+    }
+
     if (!account) {
-        return <h3>Error with Accouint</h3>;
+        return <h3>Loading </h3>;
     }
 
     return (
@@ -216,6 +230,7 @@ const AccountInfo = () => {
         </div>
     );
 };
+
 
 
 

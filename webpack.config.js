@@ -6,6 +6,7 @@ module.exports = {
         login: './client/login.jsx',
         account: './client/account.jsx',
         notPremium: './client/notPremium.jsx',
+        premium: './client/premium.jsx',
     },
     module: {
         rules: [

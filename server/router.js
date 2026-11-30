@@ -19,6 +19,12 @@ const router = (app) => {
     app.get('/premium', mid.requiresLogin, mid.requiresPremium, controllers.Premium.premiumPage);
     app.get('/notPremium', mid.requiresLogin, controllers.Premium.notPremiumPage);
     app.post('/premium', mid.requiresLogin, controllers.Premium.setPremium);
+    app.get('/getDiscussions',mid.requiresLogin,mid.requiresPremium,controllers.Premium.getDiscussions);
+    app.post('/createDiscussion',mid.requiresLogin,mid.requiresPremium,controllers.Premium.createDiscussion);
+
+    //reply to specific discussion: https://expressjs.com/en/5x/api/router/
+    app.post('/discussion/:id/reply',mid.requiresLogin,mid.requiresPremium,controllers.Premium.addReply);
+
 
     //Password reset
     app.get('/getSecurityQuestion', mid.requiresLogin, controllers.Account.getSecurityQuestion);

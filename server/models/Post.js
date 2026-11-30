@@ -9,6 +9,7 @@ const PostSchema = new mongoose.Schema({
         required: true,
         trim: true,
         set: setName,
+        maxlength: 100,
     },
     rating: {
         type: Number,
@@ -25,6 +26,7 @@ const PostSchema = new mongoose.Schema({
         type: String,
         required: true,
         trim: true,
+        maxlength: 2000,
     },
     owner: {
         type: mongoose.Schema.ObjectId,
