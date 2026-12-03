@@ -1,166 +1,823 @@
-
 * {
     box-sizing: border-box;
+}
+
+:root {
+    --navy: #192d42;
+    --blue: #3d8cba;
+    --blue-light: #8fd2e9;
+    --cream: #e4c08a;
+    --amber: #E5A638;
+    --white: #ede0cc;
+    /*shh its almost white lol*/
+    --text: #081d35;
+    --muted: #718096;
+    --border: #e4ba22;
+    --blue-shadow: 0 4px 16px rgba(39, 5, 231, 0.434);
+    --blue-shadow-hover: 0 4px 16px rgba(39, 5, 231, 0.518);
+    --orange-shadow: 0 4px 16px rgba(231, 137, 5, 0.662);
+    --orange-shadow-hover: 0 4px 16px rgba(231, 137, 5, 0.906);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
 }
 
 .hidden {
     display: none;
 }
 
-.postForm {
-    width: 90%;
-    max-width: 650px;
-    height: auto;
+h1,
+h2,
+h3 {
+    color: var(--navy);
+    line-height: 1.4;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+p {
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    min-height: 70px;
+    padding: 15px 6%;
+    background-color: var(--navy);
+    box-shadow: 0 3px 12px rgba(36, 59, 83, 0.15);
+}
+
+.navlink a {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 7px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.navlink a:hover {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+
+
+
+#app,
+#account {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+#makePost {
+    width: 100%;
+}
+
+#posts {
+    width: 100%;
+    max-width: 750px;
     margin: 30px auto;
-    padding: 28px;
+    padding: 25px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--orange-shadow);
+}
+
+#posts>h2 {
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 3px solid var(--blue-light);
+}
+
+
+/* forms */
+
+.postForm,
+.mainForm {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 
-    background: #f3efea;
-    border: 2px solid #338acc;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(37, 21, 2, 0.08);
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--orange-shadow);
 }
 
-.postForm h2 {
-    margin: 0;
-    color: #2e1800;
+.postForm h2,
+.mainForm h2 {
+    margin: 0 0 8px;
 }
 
-.postForm p {
+.postForm p,
+.mainForm p {
     margin: 0 0 10px;
-    color: #8c4d01;
+    color: var(--muted);
 }
 
-.postForm label {
+.postForm label,
+.mainForm label {
     display: block;
-    float: none;
-    width: auto;
-    margin: 8px 0 0;
-    color: #4e2d00;
-    font-size: 1em;
-    font-weight: bold;
+    margin-top: 10px;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
-.postForm input,
+.postForm input:not([type="submit"]),
 .postForm select,
-.postForm textarea {
-    display: block;
-    float: none;
+.postForm textarea,
+.mainForm input:not([type="submit"]):not([type="checkbox"]) {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #97c9db;
-    border-radius: 7px;
-    background: #f3efea;
-    font: inherit;
-    color: #070034;
+    padding: 12px 14px;
+
+    background-color: #FAFCFD;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    outline: none;
+    transition: border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .postForm textarea {
-    min-height: 110px;
+    min-height: 150px;
     resize: vertical;
 }
 
 .postForm input:focus,
 .postForm select:focus,
-.postForm textarea:focus {
-    outline: none;
-    border-color: #338acc;
-    box-shadow: 0 0 4px rgba(51, 138, 204, 0.35);
+.postForm textarea:focus,
+.mainForm input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(76, 145, 184, 0.15);
 }
 
-.makePostSubmit {
+.postForm input::placeholder,
+.postForm textarea::placeholder,
+.mainForm input::placeholder {
+    color: #9AA9B5;
+}
+
+
+/*button*/
+
+.makePostSubmit,
+.accountFormSubmit {
     display: block;
-    float: none;
     width: 100%;
-    margin-top: 12px;
-    padding: 12px;
+    margin-top: 13px;
+    padding: 13px 20px;
 
-    background: #efac26;
-    color: #f3efea;
+    background-color: var(--amber);
+    color: var(--navy);
     border: none;
-    border-radius: 7px;
+    border-radius: 10px;
 
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+
+    transition: background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-.makePostSubmit:hover {
-    background: #d79515;
+.makePostSubmit:hover,
+.accountFormSubmit:hover {
+    background-color: var(--navy);
+    color: var(--white);
+    box-shadow: var(--blue-shadow-hover);
+    transform: translateY(-3px);
 }
 
-/* Reviews container */
-#posts {
-    width: 90%;
-    max-width: 750px;
-    min-width: 0;
-    margin: 35px auto;
-    padding: 12px;
-    border: 2px solid #55acee;
-    border-radius: 8px;
+.makePostSubmit:active,
+.accountFormSubmit:active {
+    transform: translateY(0);
 }
 
-/* Individual review cards */
-.reviewCard {
+
+/* Reviews */
+
+.postList,
+.PostList {
     width: 100%;
-    max-width: none;
-    min-height: 0;
-    height: auto;
-    margin: 15px 0;
-    padding: 20px;
-
-    background: #97c9db;
-    border: 2px solid #55acee;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(54, 30, 1, 0.08);
-
-    overflow-wrap: anywhere;
+    margin: 15px auto;
 }
 
-.reviewCard .songTitle {
-    margin: 0 0 12px;
-    color: #1c1100;
+.reviewCard,
+.postList>.post {
+    width: 100%;
+    margin: 15px 0;
+    padding: 23px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+
+    box-shadow: var(--orange-shadow);
+    overflow-wrap: anywhere;
+
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.reviewCard:hover,
+.postList>.post:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--orange-shadow-hover);
+}
+
+.reviewCard .songTitle,
+.postList .songTitle {
+    margin: 0 0 13px;
+    color: var(--navy);
+    font-size: 1.3rem;
 }
 
 .reviewDetails {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
-    margin: 12px 0;
+    margin: 13px 0;
 }
 
-.reviewCard .genre {
-    color: #287bb5;
-    font-weight: bold;
+.reviewCard .genre,
+.postList .genre {
+    color: var(--blue);
+    font-weight: 700;
 }
 
-.reviewCard .rating {
-    color: #935800;
-    font-weight: bold;
+.reviewCard .rating,
+.postList .rating {
+    color: #9B6B13;
+    font-weight: 700;
 }
 
-.reviewCard .description {
-    color: #291d00;
-    line-height: 1.6;
+
+.reviewCard .genre,
+.postList .genre {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--blue-light);
+    color: var(--navy);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+.reviewCard .rating,
+.postList .rating {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 7px 14px;
+    background: #FFF0CF;
+    color: #9B6B13;
+
+    border-radius: 9px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.reviewCard .rating-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.reviewCard .rating-scale {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.reviewCard .description,
+.postList .description {
+    color: var(--text);
+    line-height: 1.7;
     white-space: pre-wrap;
 }
 
 .reviewCard .postOwner {
-    margin-bottom: 0;
-    color: #686777;
-    font-size: 0.9em;
+    margin: 18px 0 0;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
-.reviewCard:hover {
-    background: #a8d5e5;
-    border-color: #f3efea;
-    transition: background-color 0.3s ease;
-}
 
+
+/*empty*/
 .emptyPost {
-    text-align: center;
     padding: 15px;
+    text-align: center;
+    color: var(--navy);
+}
+
+.postList>p {
+    text-align: center;
+    color: var(--muted);
+}
+
+
+
+/*accoutn*/
+.accountInfo {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px 30px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--orange-shadow);
+}
+
+.accountInfo h2 {
+    margin: 0 0 8px;
+}
+
+.accountInfo h3 {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Premium  frm */
+
+.accountInfo .mainForm {
+    margin: 20px 0 0;
+    padding: 15px;
+    background-color: var(--blue-light);
+    border: none;
+    box-shadow: none;
+}
+
+#hasPremium {
+    width: 20px;
+    height: 20px;
+    margin: 10px 10px 0 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+#hasPremium+label {
+    display: inline;
+    color: var(--navy);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* Password form */
+
+#passwordSection {
+    width: 100%;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--orange-shadow);
+}
+
+#passwordSection>h2 {
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 3px solid var(--blue-light);
+}
+
+
+#passwordSection .mainForm {
+    margin: 20px auto 0;
+    padding: 20px;
+    border: none;
+    box-shadow: none;
+    background-color: #FAFCFD;
+}
+
+
+#passwordSection>button.accountFormSubmit {
+    display: inline-block;
+    width: auto;
+    min-width: 150px;
+    margin: 5px 8px 5px 0;
+}
+
+
+/*Login*/
+
+#loginForm,
+#signupForm {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 35px;
+}
+
+
+#loginForm h2,
+#signupForm h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+
+.formSubmit {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+
+    background-color: var(--amber);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.formSubmit:hover {
+    background-color: var(--navy);
+    color: var(--white);
+    box-shadow: var(--blue-shadow-hover);
+    transform: translateY(-3px);
+}
+
+.formSubmit:active {
+    transform: translateY(0);
+}
+
+
+
+#signupForm {
+    gap: 8px;
+}
+
+#signupForm select {
+    cursor: pointer;
+}
+
+
+
+#loginButton,
+#signupButton {
+    display: inline-block;
+    min-width: 140px;
+    margin: 10px 5px;
+    padding: 11px 20px;
+
+    background-color: var(--blue-light);
+    color: var(--navy);
+    border: 2px solid transparent;
+    border-radius: 9px;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+#loginButton:hover,
+#signupButton:hover {
+    background-color: var(--navy);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+
+/*Not premium*/
+
+.notPremium {
+    width: 90%;
+    max-width: 550px;
+    margin: 70px auto;
+    padding: 40px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--orange-shadow);
+}
+
+.notPremium button {
+    width: 100%;
+    max-width: 300px;
+    margin-top: 10px;
+    padding: 15px 20px;
+
+    background-color: var(--amber);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.notPremium button:hover {
+    background-color: var(--navy);
+    color: var(--white);
+    box-shadow: var(--blue-shadow-hover);
+    transform: translateY(-3px);
+}
+
+
+/*Premium */
+
+
+#makePost > h1 {
+    max-width: 650px;
+    margin: 25px auto 5px;
+    font-size: 2.2rem;
+    text-align: center;
+}
+
+#makePost > p {
+    max-width: 650px;
+    margin: 5px auto 20px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+
+/* Discussion */
+
+.discTitle {
+    margin: 0 0 15px;
+    color: var(--navy);
+    font-size: 1.45rem;
+}
+
+.discContent {
+    margin: 15px 0;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+.reviewCard .postOwner {
+    margin: 18px 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+
+/* Reply*/
+
+
+.replies {
+    margin-top: 25px;
+    padding: 18px;
+
+    background-color: var(--cream);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.replies h4 {
+    margin: 0 0 15px;
+    color: var(--navy);
+    font-size: 1rem;
+}
+
+
+/*  reply */
+
+.replyCard {
+    margin: 12px 0;
+    padding: 15px;
+
+    background-color: var(--white);
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+
+    box-shadow: var(--blue-shadow);
+}
+
+.replyCard p {
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.replyCard .postOwner {
+    margin: 12px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+}
+
+
+/* Reply form*/
+
+.replyForm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.replyForm label {
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.replyForm textarea {
+    width: 100%;
+    min-height: 75px;
+    padding: 12px;
+
+    background-color: #FAFCFD;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font: inherit;
+    resize: vertical;
+    outline: none;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.replyForm textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(61, 140, 186, 0.15);
+}
+
+.replyForm textarea::placeholder {
+    color: var(--muted);
+}
+
+
+
+.replyForm .makePostSubmit {
+    width: auto;
+    min-width: 110px;
+    align-self: flex-end;
+    margin-top: 5px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+}
+
+
+
+
+@media (max-width: 600px) {
+
+    #makePost > h1 {
+        font-size: 1.8rem;
+    }
+
+    .replies {
+        padding: 12px;
+    }
+
+    .replyCard {
+        padding: 12px;
+    }
+
+    .discTitle {
+        font-size: 1.25rem;
+    }
+}
+
+
+
+
+/*errors*/
+#postMessage {
+    width: 90%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 13px 20px;
+
+    background-color: #FCE8E6;
+    border: 1px solid #E8A6A0;
+    border-radius: 8px;
+
+    color: #ec8704;
+    text-align: center;
+}
+
+#postMessage h3 {
+    margin: 0;
+    color: inherit;
+}
+
+
+
+/*media querie*/
+@media (max-width: 600px) {
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 10px;
+    }
+
+    .navlink a {
+        padding: 5px 10px;
+        font-size: 0.9rem;
+    }
+
+    #app,
+    #account {
+        padding: 15px 13px;
+    }
+
+    .postForm,
+    .mainForm {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    #posts,
+    #passwordSection {
+        padding: 20px;
+    }
+
+    .accountInfo {
+        padding: 20px;
+    }
+
+    .reviewCard,
+    .postList>.post {
+        padding: 20px;
+    }
+
+    #passwordSection>button.accountFormSubmit {
+        width: 100%;
+        margin: 5px 0;
+    }
 }

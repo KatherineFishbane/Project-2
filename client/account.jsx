@@ -112,7 +112,7 @@ const ChangePasswordForm = () => {
             <label htmlFor="confirmPassword">Confirm New Password:</label>
             <input id="confirmPassword" type="password" placeholder="Confirm new password" />
 
-            <input className="formSubmit" type="submit" value="Change Password" />
+            <input className="accountFormSubmit" type="submit" value="Change Password" />
         </form>
     );
 };
@@ -173,8 +173,8 @@ const SecurityResetForm = () => {
             <h3>Security Question:</h3>
             <p>{securityQuestion || 'give it a moment'}</p>
 
-            <label htmlFor="securityAnswer">Security Answer:</label>
-            <input id="securityAnswer" type="text" placeholder="Your answer" />
+            <label htmlFor="accountSecurityAnswer">Security Answer:</label>
+            <input id="accountSecurityAnswer" type="text" placeholder="Your answer" />
 
             <label htmlFor="resetNewPassword">New Password:</label>
             <input id="resetNewPassword" type="password" placeholder="New password" />
@@ -182,7 +182,7 @@ const SecurityResetForm = () => {
             <label htmlFor="resetConfirmPassword">Confirm New Password:</label>
             <input id="resetConfirmPassword" type="password" placeholder="Confirm new password" />
 
-            <input className="formSubmit" type="submit" value="Reset Password" />
+            <input className="accountFormSubmit" type="submit" value="Reset Password" />
         </form>
     );
 };
@@ -243,9 +243,10 @@ const Account = () => {
             <div id="passwordSection">
                 <h2>Password Settings</h2>
 
-                <button type="button" className="formSubmit" onClick={() => setSelectedForm('change')}> Change Password</button>
+                
+                <button type="button" className="accountFormSubmit" onClick={() => setSelectedForm('change')}> Change Password</button>
 
-                <button type="button" className="formSubmit" onClick={() => setSelectedForm('security')}> Forgot password</button>
+                <button type="button" className="accountFormSubmit" onClick={() => setSelectedForm('security')}> Forgot password</button>
 
                 {selectedForm === 'change' ? (
                     <ChangePasswordForm />
@@ -264,7 +265,10 @@ const Account = () => {
 
 
 const init = () => {
+
     const root = createRoot(document.getElementById('account'));
+
+
     root.render(<Account />);
 };
 

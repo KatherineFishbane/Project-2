@@ -77,9 +77,9 @@ const PostForm = (props) => {
             </select>
 
             <label htmlFor="description">Your Review</label>
-            <textarea id="description" name="description" placeholder="What did you like? What didn't you like?" rows="4"/>
+            <textarea id="description" name="description" placeholder="What did you like? What didn't you like?" rows="4" />
 
-            <input className="makePostSubmit" type="submit" value="Publish Review"/>
+            <input className="makePostSubmit" type="submit" value="Publish Review" />
         </form>
     );
 };
@@ -112,7 +112,9 @@ const PostList = (props) => {
 
             <div className="reviewDetails">
                 <span className="genre">{post.genre}</span>
-                <span className="rating">★ {post.rating} / 5</span>
+                <span className="rating">★ <span className="rating-value">{post.rating}</span>
+                    <span className="rating-scale">/ 5</span>
+                </span>
             </div>
 
             <p className="description">{post.description}</p>
