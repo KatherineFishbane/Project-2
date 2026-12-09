@@ -4,7 +4,7 @@ const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
-
+//Makes discussion post
 const handleDiscussion = (e, onDiscussionAdded) => {
     e.preventDefault();
     helper.hideError();
@@ -21,7 +21,7 @@ const handleDiscussion = (e, onDiscussionAdded) => {
     return false;
 };
 
-
+//Allows user to submit info for premium posts
 const DiscussionForm = (props) => {
     return (
         <form id="discussionForm" onSubmit={(e) => handleDiscussion(e, props.triggerReload)} name="discussionForm" action="/createDiscussion" method="POST" className="postForm">
@@ -37,7 +37,7 @@ const DiscussionForm = (props) => {
     );
 };
 
-
+//Handles replies to discussion posts
 const handleReply = (e, discussionId, onReplyAdded) => {
     e.preventDefault();
     helper.hideError();
@@ -68,7 +68,7 @@ const ReplyForm = (props) => {
     );
 };
 
-
+// list of discussions and their replies
 const DiscussionList = (props) => {
     const [discussions, setDiscussions] = useState([]);
 
@@ -149,7 +149,7 @@ const App = () => {
         <div>
             <div id="makePost">
                 <h1>Premium</h1>
-                <p>For those with PREMIUM thoughts  god thats cringe remember to change</p>
+                <p>A page for music discussions!</p>
 
                 <DiscussionForm
                     triggerReload={() => setReloadDiscussions(!reloadDiscussions)}

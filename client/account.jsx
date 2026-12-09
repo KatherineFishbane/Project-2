@@ -4,6 +4,7 @@ const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
+// displays the list of posts only made by the user
 const PostList = (props) => {
     const [posts, setPosts] = useState([]);
 
@@ -44,7 +45,7 @@ const PostList = (props) => {
 };
 
 
-
+// Allows the user to change their premium status
 const PremiumForm = ({ hasPremium }) => {
     const handlePremium = (e) => {
         helper.hideError();
@@ -188,7 +189,7 @@ const SecurityResetForm = () => {
 };
 
 
-
+//displays some information on the users account
 const AccountInfo = () => {
     const [account, setAccount] = useState(null);
     const [error, setError] = useState(false);

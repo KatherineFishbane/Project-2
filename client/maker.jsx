@@ -3,7 +3,7 @@ const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
-
+//List of genres to choose from
 const genreList = [
     "Pop",
     "Rock",
@@ -15,7 +15,14 @@ const genreList = [
     "Metal",
     "Singer Songwriter",
     "Experimental",
+    "Musical/Movie",
+    "Classical",
+    "Bedroom",
+    "Punk",
+    "Grunge"
 ];
+
+//MAkes posts
 const handlePost = (e, onPostAdded) => {
     e.preventDefault();
     helper.hideError();
@@ -33,7 +40,7 @@ const handlePost = (e, onPostAdded) => {
     helper.sendPost(e.target.action, { songTitle, genre, rating, description }, onPostAdded);
     return false;
 }
-
+//Form for submitting data for a post
 const PostForm = (props) => {
     return (
         <form
@@ -49,7 +56,7 @@ const PostForm = (props) => {
             <label htmlFor="songTitle">Song Title</label>
             <input id="songTitle" type="text" name="songTitle" placeholder="Enter the song title..."
             />
-
+            {/* Takes Genre from list and allows you to select one */}
             <label htmlFor="genre">Genre</label>
             <select id="genre" name="genre" defaultValue="">
                 <option value="" disabled>Choose a genre</option>
@@ -59,7 +66,7 @@ const PostForm = (props) => {
                     </option>
                 ))}
             </select>
-
+                {/* same for rating! */}
             <label htmlFor="rating">Your Rating</label>
             <select id="rating" name="rating" defaultValue="">
                 <option value="" disabled>Choose a rating</option>
@@ -84,6 +91,7 @@ const PostForm = (props) => {
     );
 };
 
+//Displays all posts in a list
 const PostList = (props) => {
     const [posts, setPosts] = useState(props.posts);
 

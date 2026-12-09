@@ -3,6 +3,7 @@ const helper = require('./helper.js');
 const React = require('react');
 const { createRoot } = require('react-dom/client');
 
+//Allows ytoy to become a premium member while blocking you from accessing the premium page if not member
 const NotPremium = () => {
     const handlePremium = () => {
         helper.hideError();
