@@ -4,7 +4,7 @@ const _ = require('underscore');
 
 const setText = (text) => _.escape(text).trim();
 
-// Schema for individual replies
+// replies
 const ReplySchema = new mongoose.Schema({
     content: {
         type: String,
@@ -26,7 +26,7 @@ const ReplySchema = new mongoose.Schema({
     },
 });
 
-// Schema for discussions
+// discussions
 const DiscussionSchema = new mongoose.Schema({
     title: {
         type: String,

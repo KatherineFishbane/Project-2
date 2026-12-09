@@ -91,7 +91,7 @@ const createDiscussion = async (req, res) => {
 };
 
 
-// Add a reply to an existing discussion
+// Add reply to an existing discussion
 const addReply = async (req, res) => {
     const content = req.body.content;
     const discussionId = req.params.id;

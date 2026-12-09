@@ -145,7 +145,7 @@ const SecurityResetForm = () => {
         e.preventDefault();
         helper.hideError();
 
-        const securityAnswer = e.target.querySelector('#securityAnswer').value;
+        const securityAnswer = e.target.querySelector('#accountSecurityAnswer').value;
         const newPassword = e.target.querySelector('#resetNewPassword').value;
         const confirmPassword = e.target.querySelector('#resetConfirmPassword').value;
 

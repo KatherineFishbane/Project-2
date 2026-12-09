@@ -13,6 +13,7 @@ const requiresLogout = (req, res, next) => {
     return next();
 }
 
+//What it says on the tin this page requires the user to be premium
 const requiresPremium = (req, res, next) => {
     if(!req.session.account.hasPremium) {
         return res.redirect('/notPremium');
